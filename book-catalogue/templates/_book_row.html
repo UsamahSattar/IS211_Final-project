@@ -1,0 +1,21 @@
+<tr class="hover:bg-slate-50">
+  <td class="px-4 py-3 align-top">{{ b.isbn }}</td>
+  <td class="px-4 py-3 align-top">
+    <div class="flex items-center gap-3">
+      {% if b.thumbnail %}
+        <img src="{{ b.thumbnail }}" alt="" class="h-12 w-8 object-cover rounded-md shadow-sm">
+      {% endif %}
+      <div>
+        <div class="font-semibold text-slate-900">{{ b.title }}</div>
+        <div class="text-slate-500 text-xs">{{ b.author }}</div>
+      </div>
+    </div>
+  </td>
+  <td class="px-4 py-3 align-top">{{ b.page_count or "" }}</td>
+  <td class="px-4 py-3 align-top">{{ "%.1f"|format(b.avg_rating) if b.avg_rating is not none else "" }}</td>
+  <td class="px-4 py-3 align-top">
+    <form method="post" action="{{ url_for('books.delete_book', book_id=b.id) }}">
+      <button class="rounded-lg bg-rose-600 text-white px-3 py-1.5 text-xs font-medium hover:bg-rose-700 transition">Delete</button>
+    </form>
+  </td>
+</tr>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • Book Catalogue{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Your Books</h1>
+
+<div class="grid md:grid-cols-3 gap-6">
+  <div class="md:col-span-1 glass rounded-2xl p-6 shadow-sm">
+    <h2 class="text-lg font-semibold">Add by ISBN</h2>
+    <p class="text-sm text-slate-600 mb-4">Paste an ISBN and we’ll fetch details from Google Books.</p>
+    <form method="post" action="{{ url_for('books.add_isbn') }}" class="space-y-3">
+      <input name="isbn" placeholder="e.g., 9781449372620" required
+             class="w-full rounded-xl border-slate-200 focus:ring-2 focus:ring-slate-300 focus:border-slate-300" />
+      <button class="w-full rounded-xl bg-slate-900 text-white px-4 py-2.5 font-medium hover:bg-slate-800 transition">Add book</button>
+    </form>
+  </div>
+
+  <div class="md:col-span-2 glass rounded-2xl p-2 shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-100/80">
+          <tr class="text-left text-slate-600">
+            <th class="px-4 py-3 font-medium">ISBN</th>
+            <th class="px-4 py-3 font-medium">Book</th>
+            <th class="px-4 py-3 font-medium">Pages</th>
+            <th class="px-4 py-3 font-medium">Avg Rating</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          {% for b in books %}
+            {% include "_book_row.html" %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="px-4 py-6 text-slate-500">No books yet. Add one above.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
